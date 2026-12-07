@@ -11,13 +11,9 @@ Instagram ── Share ▸ Reshare ──▶ "Downloading…" card ──▶ Wha
 ## Install with Obtainium
 
 Releases are signed APKs on GitHub, so [Obtainium](https://github.com/ImranR98/Obtainium)
-installs and updates them:
+installs and updates them. In Obtainium, tap Add app and enter
 
-1. The repo is private, so Obtainium needs a token first. On GitHub, create a fine-grained
-   personal access token: Settings → Developer settings → Fine-grained tokens. Give it access
-   to `nab-os/insta-reshare` only, with **Contents: Read-only**. Paste it into Obtainium →
-   Settings → GitHub → *Personal access token*.
-2. In Obtainium, tap Add app and enter `https://github.com/nab-os/insta-reshare`.
+`https://github.com/nab-os/insta-reshare`.
 
 The first install has to replace any copy built locally or with adb. Those are signed with the
 debug key, so uninstall that copy first.
