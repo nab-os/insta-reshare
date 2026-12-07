@@ -11,8 +11,22 @@ android {
         applicationId = "dev.nabos.reshare"
         minSdk = 29
         targetSdk = 36
-        versionCode = 1
-        versionName = "0.1.0"
+        // The release workflow passes these from the git tag (v1.2.3 → 1.2.3) and the run number.
+        versionCode = (findProperty("versionCode") as String?)?.toInt() ?: 1
+        versionName = (findProperty("versionName") as String?) ?: "0.1.0"
+    }
+
+    signingConfigs {
+        // Release key from the environment (CI secrets). Obtainium only installs updates signed
+        // with the same key, so every published APK must use it.
+        System.getenv("RESHARE_KEYSTORE")?.let { path ->
+            create("release") {
+                storeFile = file(path)
+                storePassword = System.getenv("RESHARE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("RESHARE_KEY_ALIAS")
+                keyPassword = System.getenv("RESHARE_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
@@ -20,8 +34,8 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Personal sideloaded app: sign release with the debug key unless a real one is set up.
-            signingConfig = signingConfigs.getByName("debug")
+            // Without the release key (local builds), fall back to the debug key.
+            signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
         }
     }
 

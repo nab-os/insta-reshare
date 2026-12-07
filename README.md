@@ -8,13 +8,36 @@ pick the chat and tap Send. No server and no account required for public posts.
 Instagram ── Share ▸ Reshare ──▶ "Downloading…" card ──▶ WhatsApp/Signal/… with the video attached
 ```
 
-## Install
+## Install with Obtainium
+
+Releases are signed APKs on GitHub, so [Obtainium](https://github.com/ImranR98/Obtainium)
+installs and updates them:
+
+1. The repo is private, so Obtainium needs a token first. On GitHub, create a fine-grained
+   personal access token: Settings → Developer settings → Fine-grained tokens. Give it access
+   to `nab-os/insta-reshare` only, with **Contents: Read-only**. Paste it into Obtainium →
+   Settings → GitHub → *Personal access token*.
+2. In Obtainium, tap Add app and enter `https://github.com/nab-os/insta-reshare`.
+
+The first install has to replace any copy built locally or with adb. Those are signed with the
+debug key, so uninstall that copy first.
+
+## Release a new version
 
 ```
-./gradlew assembleRelease
-adb install app/build/outputs/apk/release/app-release.apk   # or copy the APK to the phone
+git tag v0.2.0 && git push origin v0.2.0
 ```
-(Release is signed with the debug key; it's a personal sideloaded app.)
+`.github/workflows/release.yml` runs the tests, builds the APK signed with the release key, and
+publishes `reshare-v0.2.0.apk` as a GitHub release. The version name comes from the tag; the
+version code is the workflow run number.
+
+The release key lives in `~/.android/keys/reshare-release.jks`, with its password in
+`reshare-release.txt` next to it. GitHub has a copy as the `ANDROID_KEYSTORE_*` secrets.
+**Back it up.** Without this key, new versions can't update the installed app: everyone would
+have to uninstall and reinstall.
+
+Local build: `./gradlew assembleRelease`. It is signed with the debug key unless the
+`RESHARE_KEYSTORE*` variables are set.
 
 ## Settings (open the app)
 
